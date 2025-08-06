@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محاسبه فاکتور</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <h1>محاسبه فاکتور</h1>
+    <label for="listPrice">قیمت واحد:</label>
+    <input type="number" id="listPrice" placeholder="قیمت واحد را وارد کنید">
+    <label for="taxRate">نرخ مالیات (مثال: 0.1):</label>
+    <input type="number" step="0.01" id="taxRate" placeholder="نرخ مالیات را وارد کنید">
+    <label for="quantity">تعداد:</label>
+    <input type="number" id="quantity" placeholder="تعداد را وارد کنید">
+    <label for="offerQuantity">Offer تعداد:</label>
+    <input type="number" id="offerQuantity" placeholder="تعداد تخفیف را وارد کنید">
+
+    <button onclick="calculatePrice()">محاسبه</button>
+
+    <h2>قیمت نهایی: <span id="finalPrice">0.00</span></h2>
+
+    <script>
+        function calculatePrice() {
+            var listPrice = parseFloat(document.getElementById('listPrice').value);
+            var taxRate = parseFloat(document.getElementById('taxRate').value);
+            var quantity = parseInt(document.getElementById('quantity').value);
+            var offerQuantity = parseInt(document.getElementById('offerQuantity').value);
+
+            if (!isNaN(listPrice) && !isNaN(taxRate) && !isNaN(quantity) && !isNaN(offerQuantity)) {
+                var finalPrice = (listPrice * (1 + taxRate) * quantity) / (quantity + offerQuantity);
+                document.getElementById('finalPrice').innerText = finalPrice.toFixed(2);
+            } else {
+                document.getElementById('finalPrice').innerText = "Invalid Input";
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+@font-face {
+  font-family: 'Peyda';
+  src: url('./fonts/Peyda-Medium.woff2') format('woff2');
+  font-weight: 500;
+}
+@font-face {
+  font-family: 'Peyda';
+  src: url('./fonts/Peyda-Bold.woff2') format('woff2');
+  font-weight: 700;
+}
+
+:root {
+  --primary-color: #4CAF50;
+  --background-color: #f9f9f9;
+  --text-color: #333;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 20px;
+  direction: rtl;
+  text-align: right;
+  font-family: 'Peyda', sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+input, button {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  font-family: 'Peyda', sans-serif;
+  font-size: 1rem;
+}
+
+input {
+  background-color: #fff;
+}
+
+button {
+  background-color: var(--primary-color);
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+h1, h2 {
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 1.8rem;
+}
+
+h2 {
+  font-size: 1.4rem;
+}
